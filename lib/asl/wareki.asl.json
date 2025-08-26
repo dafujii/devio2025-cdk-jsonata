@@ -1,0 +1,14 @@
+{
+  "Comment": "A description of my state machine",
+  "StartAt": "Pass",
+  "States": {
+    "Pass": {
+      "Type": "Pass",
+      "Output": {
+        "wareki": "{% (\n  $toWareki := function($year, $month, $day){(\n    $eras := [\n      {\"name\": \"令和\", \"abbr\": \"R\", \"start\": {\"year\": 2019, \"month\": 5, \"day\": 1}},\n      {\"name\": \"平成\", \"abbr\": \"H\", \"start\": {\"year\": 1989, \"month\": 1, \"day\": 8}},\n      {\"name\": \"昭和\", \"abbr\": \"S\", \"start\": {\"year\": 1926, \"month\": 12, \"day\": 25}},\n      {\"name\": \"大正\", \"abbr\": \"T\", \"start\": {\"year\": 1912, \"month\": 7, \"day\": 30}},\n      {\"name\": \"明治\", \"abbr\": \"M\", \"start\": {\"year\": 1868, \"month\": 1, \"day\": 25}}\n    ];\n\n    $compareDate := function($y1, $m1, $d1, $y2, $m2, $d2) {\n      $y1 > $y2 ? 1 : \n      $y1 < $y2 ? -1 :\n      $m1 > $m2 ? 1 :\n      $m1 < $m2 ? -1 :\n      $d1 > $d2 ? 1 :\n      $d1 < $d2 ? -1 : 0\n  };\n\n  $era := $eras[\n    $compareDate($year, $month, $day, start.year, start.month, start.day) >= 0\n  ][0];\n\n    $era = null ? {\n    \"wareki\": \"不明\",\n    \"warekiAbbr\": \"?\",\n    \"year\": $year\n  } : (\n    /* 元号年の計算 */\n    $eraYear := $year - $era.start.year + 1;\n    \n    /* 元号初年（元年）の処理 */\n    $displayYear := $eraYear = 1 ? \"元\" : $eraYear;\n    \n    /* 結果の生成 */\n    {\n      \"wareki\": $era.name & $displayYear & \"年\",\n      \"warekiAbbr\": $era.abbr & $displayYear,\n      \"year\": $year,\n      \"month\": $month,\n      \"day\": $day\n    }\n  )\n  )};\n\n  $toWareki($states.input.year, $states.input.month, $states.input.day);\n)\n %}"
+      },
+      "End": true
+    }
+  },
+  "QueryLanguage": "JSONata"
+}

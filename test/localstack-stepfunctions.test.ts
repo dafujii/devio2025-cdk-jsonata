@@ -8,10 +8,6 @@ const REGION = "us-east-1";
 const sfnClient = new SFN({
   endpoint: LOCALSTACK_ENDPOINT,
   region: REGION,
-  credentials: {
-    accessKeyId: "test",
-    secretAccessKey: "test",
-  },
 });
 
 // CDKでデプロイされたステートマシンの名前（cdklocal deploy後に存在する）

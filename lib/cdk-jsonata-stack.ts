@@ -18,5 +18,11 @@ export class CdkJsonataStack extends Stack {
         path.join(__dirname, "./asl/fizzbuzz2.asl.json")
       ),
     });
+
+    new sfn.StateMachine(this, "Wareki", {
+      definitionBody: sfn.DefinitionBody.fromFile(
+        path.join(__dirname, "./asl/wareki.asl.json")
+      ),
+    });
   }
 }

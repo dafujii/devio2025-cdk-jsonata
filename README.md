@@ -10,5 +10,9 @@
 
 1. `npm run docker compose up -d`
 2. `npm run cdklocal:bootstrap`
-3. `cdklocal deploy`
-4. `test:localstack`
+3. `npm run cdklocal:deploy`
+4. `npm run test:localstack`
+
+## デプロイ
+
+`npm run cdk deploy`
