@@ -1,19 +1,22 @@
-import { Duration, Stack, StackProps } from 'aws-cdk-lib';
-import * as sns from 'aws-cdk-lib/aws-sns';
-import * as subs from 'aws-cdk-lib/aws-sns-subscriptions';
-import * as sqs from 'aws-cdk-lib/aws-sqs';
-import { Construct } from 'constructs';
+import { Stack, StackProps } from "aws-cdk-lib";
+import { Construct } from "constructs";
+import * as sfn from "aws-cdk-lib/aws-stepfunctions";
+import * as path from "path";
 
 export class CdkJsonataStack extends Stack {
   constructor(scope: Construct, id: string, props?: StackProps) {
     super(scope, id, props);
 
-    const queue = new sqs.Queue(this, 'CdkJsonataQueue', {
-      visibilityTimeout: Duration.seconds(300)
+    new sfn.StateMachine(this, "FizzBuzz1", {
+      definitionBody: sfn.DefinitionBody.fromFile(
+        path.join(__dirname, "./asl/fizzbuzz1.asl.json")
+      ),
     });
 
-    const topic = new sns.Topic(this, 'CdkJsonataTopic');
-
-    topic.addSubscription(new subs.SqsSubscription(queue));
+    new sfn.StateMachine(this, "FizzBuzz2", {
+      definitionBody: sfn.DefinitionBody.fromFile(
+        path.join(__dirname, "./asl/fizzbuzz2.asl.json")
+      ),
+    });
   }
 }

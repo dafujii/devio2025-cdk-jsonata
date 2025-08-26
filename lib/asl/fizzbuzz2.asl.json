@@ -1,0 +1,14 @@
+{
+    "Comment": "A simple Step Functions state machine with a Pass state",
+    "QueryLanguage": "JSONata",
+    "StartAt": "Pass",
+    "States": {
+        "Pass": {
+            "Type": "Pass",
+            "End": true,
+            "Output": {
+                "output": "{% $map([1..1000], function($i) {\n  $i % 15 = 0 ? \"FizzBuzz\" :\n  $i % 3 = 0 ? \"Fizz\" :\n  $i % 5 = 0 ? \"Buzz\" :\n  ($i)\n})\n %}"
+            }
+        }
+    }
+}

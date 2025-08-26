@@ -1,0 +1,78 @@
+{
+    "Comment": "A simple Step Functions state machine with a Pass state",
+    "QueryLanguage": "JSONata",
+    "StartAt": "Map",
+    "States": {
+        "Map": {
+            "Type": "Map",
+            "ItemProcessor": {
+                "ProcessorConfig": {
+                    "Mode": "INLINE"
+                },
+                "StartAt": "Choice",
+                "States": {
+                    "3": {
+                        "Type": "Pass",
+                        "End": true,
+                        "Output": {
+                            "number": "{% $states.input %}",
+                            "output": "Fizz"
+                        }
+                    },
+                    "5": {
+                        "Type": "Pass",
+                        "End": true,
+                        "Output": {
+                            "number": "{% $states.input %}",
+                            "output": "Buzz"
+                        }
+                    },
+                    "15": {
+                        "Type": "Pass",
+                        "Output": {
+                            "number": "{% $states.input %}",
+                            "output": "FizzBuzz"
+                        },
+                        "End": true
+                    },
+                    "Choice": {
+                        "Type": "Choice",
+                        "Choices": [
+                            {
+                                "Condition": "{% ($states.input % 15) = (0) %}",
+                                "Next": "15"
+                            },
+                            {
+                                "Next": "3",
+                                "Condition": "{% ($states.input % 3) = (0) %}"
+                            },
+                            {
+                                "Next": "5",
+                                "Condition": "{% ($states.input % 5) = (0) %}"
+                            }
+                        ],
+                        "Default": "Default"
+                    },
+                    "Default": {
+                        "Type": "Pass",
+                        "End": true,
+                        "Output": {
+                            "number": "{% $states.input %}",
+                            "output": "{% $states.input %}"
+                        }
+                    }
+                }
+            },
+            "Items": "{% [1..1000] %}",
+            "Next": "Result",
+            "MaxConcurrency": 40
+        },
+        "Result": {
+            "Type": "Pass",
+            "End": true,
+            "Output": {
+                "output": "{% $states.input^(number).output %}"
+            }
+        }
+    }
+}
