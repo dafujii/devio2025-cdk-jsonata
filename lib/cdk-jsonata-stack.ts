@@ -24,5 +24,11 @@ export class CdkJsonataStack extends Stack {
         path.join(__dirname, "./asl/wareki.asl.json")
       ),
     });
+
+    new sfn.StateMachine(this, "LeapYear", {
+      definitionBody: sfn.DefinitionBody.fromFile(
+        path.join(__dirname, "./asl/leapyear.asl.json")
+      ),
+    });
   }
 }

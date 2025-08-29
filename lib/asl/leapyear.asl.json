@@ -1,0 +1,14 @@
+{
+    "Comment": "A description of my state machine",
+    "StartAt": "Pass",
+    "States": {
+        "Pass": {
+            "Type": "Pass",
+            "End": true,
+            "Output": {
+                "isLeapYear": "{% $fromMillis($toMillis($states.input.year & \"-02-28T00:00:00\") + 60*60*24*1000, \"[M1]\") = \"2\" %}"
+            }
+        }
+    },
+    "QueryLanguage": "JSONata"
+}
